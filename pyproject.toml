@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=70.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [{ name = "Tiago Macedo" }]
+dependencies = ["requests>=2.32.4"]
+description = "Formula 1 Drivers Championship stats from the Jolpica F1 API"
+dynamic = ["version"]
+name = "f1gridstats"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=4.1", "responses>=0.25", "hypothesis>=6", "ruff", "mypy"]
+
+[project.scripts]
+f1gridstats = "f1gridstats.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "backend/src"}
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+exclude = ["f1gridstats.tests*"]
+include = ["f1gridstats*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "f1gridstats.__version__"}
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers -m 'not integration'"
+markers = ["integration: hits the live Jolpica API (set F1_LIVE_TESTS=1; run explicitly with pytest -m integration)"]
+pythonpath = ["backend/src"]
+testpaths = ["backend/tests"]
+
+[tool.coverage.run]
+branch = true
+omit = ["*/tests/*"]
+source = ["f1gridstats"]
+
+[tool.mypy]
+check_untyped_defs = true
+mypy_path = ["backend/src"]
+python_version = "3.10"

@@ -1,0 +1,32 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+
+# Packaging and build output
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+
+# Test, type-check, lint, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Jolpica API response cache
+.jolpica_cache/
+
+# Local generated CLI output (keep frontend/data CSVs tracked)
+/f1gridstats_*_table.csv
+/f1gridstats_*_standings.csv
+
+# Operating system metadata
+.DS_Store
