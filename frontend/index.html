@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+
+        <title> F1 Grid Stats </title>
+
+        <link rel="stylesheet" href="./assets/style.css">
+
+        <script src="./assets/papaparse.min.js" integrity="sha384-uz86H1Vyvu4iNObLrQV4qPH4XwjqA7d0C14rhGq8uI+EBQIvkHWeSSbJo1+7My8O" crossorigin="anonymous" defer></script>
+        <script src="./assets/script.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1> F1 Grid Stats </h1>
+        </header>
+
+        <main>
+            <!-- Season picker -->
+            <div class="controls">
+                <label for="season"> Choose a season: </label>
+                <input type="number" id="season" name="season" step="1" placeholder="e.g. 1994" autocomplete="off" aria-describedby="status">
+                <p id="status" class="status vh" role="status"> Select a season to load data. </p>
+            </div>
+
+            <!-- No script information -->
+            <noscript>
+                <p class="noscript-note">
+                    JavaScript is required to display the season's data.
+                </p>
+            </noscript>
+
+            <!-- Main table -->
+            <div class="table-scroll">
+                <table class="f1stats">
+                    <caption>Formula 1 Season Statistics</caption>
+
+                    <thead id="tableHead">
+                        <tr>
+                            <th scope="col" data-key="Pos" aria-sort="ascending">
+                                <button type="button" class="sort-btn">
+                                    Pos
+                                </button>
+                            </th>
+                            <th scope="col">
+                                Driver
+                            </th>
+                            <th scope="col" data-key="Points" aria-sort="none">
+                                <button type="button" class="sort-btn">
+                                    Points
+                                </button>
+                            </th>
+                            <th scope="col" data-key="Avg" aria-sort="none">
+                                <button type="button" class="sort-btn">
+                                    AVG<span aria-hidden="true">*</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-key="PAvg" aria-sort="none">
+                                <button type="button" class="sort-btn">
+                                    PAVG<span aria-hidden="true">*</span>
+                                </button>
+                            </th>
+                            <th scope="col">
+                                Races
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Select a season to load data.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Legend -->
+            <aside class="legend" aria-labelledby="legend-title">
+                <h2 id="legend-title" class="vh">Notes</h2>
+                <p>
+                    <strong>* AVG</strong> is the average finishing position of a driver, taken over the races that he finished during that season.
+                </p>
+                <p>
+                    <strong>* PAVG</strong> is a penalized average. It takes into account the finishing position for the races that a driver finished, and the last plus one position for the races that he did not finish.
+                </p>
+            </aside>
+        </main>
+    </body>
+</html>
