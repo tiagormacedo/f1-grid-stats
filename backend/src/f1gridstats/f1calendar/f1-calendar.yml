@@ -1,0 +1,95 @@
+
+season: 2026
+
+races:
+  - name: Australian Grand Prix
+    date: "2026-03-08"
+    time_utc: "04:00"
+
+  - name: Chinese Grand Prix
+    date: "2026-03-15"
+    time_utc: "07:00"
+
+  - name: Japanese Grand Prix
+    date: "2026-03-29"
+    time_utc: "05:00"
+
+  - name: Miami Grand Prix
+    date: "2026-05-03"
+    time_utc: "20:00"
+
+  - name: Canadian Grand Prix
+    date: "2026-05-24"
+    time_utc: "20:00"
+
+  - name: Monaco Grand Prix
+    date: "2026-06-07"
+    time_utc: "13:00"
+
+  - name: Barcelona-Catalunya Grand Prix
+    date: "2026-06-14"
+    time_utc: "13:00"
+
+  - name: Austrian Grand Prix
+    date: "2026-06-28"
+    time_utc: "13:00"
+
+  - name: British Grand Prix
+    date: "2026-07-05"
+    time_utc: "14:00"
+
+  - name: Belgian Grand Prix
+    date: "2026-07-19"
+    time_utc: "13:00"
+
+  - name: Hungarian Grand Prix
+    date: "2026-07-26"
+    time_utc: "13:00"
+
+  - name: Dutch Grand Prix
+    date: "2026-08-23"
+    time_utc: "13:00"
+
+  - name: Italian Grand Prix
+    date: "2026-09-06"
+    time_utc: "13:00"
+
+  - name: Spanish Grand Prix
+    date: "2026-09-13"
+    time_utc: "13:00"
+
+  - name: Azerbaijan Grand Prix
+    date: "2026-09-26"
+    time_utc: "11:00"
+
+  - name: Gulf Air Bahrain Grand Prix in Malaysia
+    date: "2026-10-04"
+    time_utc: "07:00"
+
+  - name: Singapore Grand Prix
+    date: "2026-10-11"
+    time_utc: "12:00"
+
+  - name: United States Grand Prix
+    date: "2026-10-25"
+    time_utc: "20:00"
+
+  - name: Mexico City Grand Prix
+    date: "2026-11-01"
+    time_utc: "20:00"
+
+  - name: São Paulo Grand Prix
+    date: "2026-11-08"
+    time_utc: "17:00"
+
+  - name: Las Vegas Grand Prix
+    date: "2026-11-21"
+    time_utc: "04:00"
+
+  - name: Qatar Grand Prix
+    date: "2026-11-29"
+    time_utc: "16:00"
+
+  - name: Abu Dhabi Grand Prix
+    date: "2026-12-06"
+    time_utc: "13:00"
