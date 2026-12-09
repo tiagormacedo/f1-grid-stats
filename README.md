@@ -99,9 +99,7 @@ f1gridstats 2024 --standings
 | `--csv PATH` | Write the CSV to `PATH` instead of the working directory. |
 | `--standings` | Print only the drivers' standings instead of the full season table. |
 
-Notice that the year is a mandatory parameter. It must be an integer between 1950 and the current year. By default the CLI writes `f1gridstats_<year>_table.csv` to the current working directory, prints the
-table to the terminal, and caches API responses in `.jolpica_cache/` (delete
-that directory to reset the cache).
+Notice that the year is a mandatory parameter. It must be an integer between 1950 and the current year. By default the CLI writes `f1gridstats_<year>_table.csv` to the current working directory, prints the table to the terminal, and caches API responses in `.jolpica_cache/` (delete that directory to reset the cache).
 
 
 ## 📊 Metrics and columns
@@ -124,11 +122,8 @@ Through 2020 the backend CLI calculates only 1 average (`Avg`) and 1 penalized a
 
 ## 🧰 Requirements
 
-- **Backend:** Python ≥ 3.10 (CI exercises 3.11–3.13) and `requests` ≥ 2.32.4.
-  Test dependencies (pytest) come from the `dev` extra.
-- **Frontend:** any modern browser. For local development, any static file
-  server. The CSVs are committed locally, so no network access is
-  required beyond serving the files.
+- **Backend:** Python ≥ 3.10 (CI exercises 3.11–3.13), `requests` ≥ 2.32.4, and `pyyaml` ≥ 6.0.2. Test dependencies (pytest) come from the `dev` extra.
+- **Frontend:** any modern browser. For local development, any static file server. The CSVs are committed locally, so no network access is required beyond serving the files.
 
 
 ## 🧪 Tests and code checks
