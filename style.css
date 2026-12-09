@@ -1,0 +1,388 @@
+/* SETUP */
+
+:root {
+  --bg: #f2f6f8;
+  --carbon: #151922;
+  --carbon-raised: #262c3a;
+  --carbon-text: #ffffff;
+  --focus-ring: rgba(0, 0, 0, 0.25);
+  --line: #e5e5e5;
+  --muted: #6b7280;
+  --red: #e10600;
+  --red-text: #e10600;
+  --row-alt: #f7f7f7;
+  --row-hover: #ffe9e8;
+  --shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  --sp-0: -24px;
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --surface: #ffffff;
+  --text: #20232a;
+  --text-soft: #4b5563;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --carbon-raised: #2a3142;
+    --focus-ring: rgba(255, 255, 255, 0.35);
+    --line: #2a2f38;
+    --muted: #9aa1ab;
+    --red-text: #ff6659;
+    --row-alt: #1d222b;
+    --row-hover: #34201e;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    --surface: #171b22;
+    --text: #e8eaee;
+    --text-soft: #b6bcc6;
+  }
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src: url("./fonts/titillium-web-v19-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+  src: url("./fonts/titillium-web-v19-latin-700italic.woff2") format("woff2");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* GENERAL STYLING */
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Titillium Web", Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    margin: 0;
+    padding: var(--sp-3);
+}
+
+.controls, .status, .noscript-note, .table-scroll, .legend {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 900px;
+    width: 80%;
+}
+
+.vh { /* visually hidden, but still read by Aria */
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+
+/* TITLE BANNER */
+
+header {
+    background-color: var(--red);
+    border-bottom: 3px solid var(--carbon);
+    color: var(--carbon-text);
+    padding: var(--sp-3);
+    margin: var(--sp-0);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2em;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+
+/* SEASON INPUT */
+
+.controls {
+    margin-bottom: var(--sp-3);
+    margin-top: var(--sp-3);
+    padding: var(--sp-2);
+}
+
+.controls label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: var(--sp-1);
+}
+
+#season {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    display: block;
+    font: inherit;
+    font-size: 0.875rem;
+    outline: none;
+    padding: var(--sp-1);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 160px;
+}
+
+#season:focus-visible {
+    border-color: var(--muted);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+
+/* NOSCRIPT REMARK */
+
+.noscript-note {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--red);
+    border-radius: 8px;
+    color: var(--text-soft);
+    margin-bottom: var(--sp-2);
+    padding: var(--sp-2);
+}
+
+
+/* F1STATS TABLE */
+
+.table-scroll {
+    margin-bottom: var(--sp-3);
+}
+
+table.f1stats {
+    background-color: var(--surface);
+    border-collapse: separate;
+    border-radius: 8px;
+    border-spacing: 0;
+    box-shadow: var(--shadow);
+    width: 100%;
+}
+
+table.f1stats caption {
+    color: var(--text);
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding: var(--sp-2) var(--sp-1);
+    text-align: center;
+}
+
+table.f1stats thead th {
+    background-color: var(--carbon);
+    border-bottom: 1px solid var(--line);
+    color: var(--carbon-text);
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    padding: var(--sp-2);
+    position: sticky;
+    text-transform: uppercase;
+    top: 0;
+    z-index: 1;
+}
+
+table.f1stats thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+table.f1stats thead th:last-child  {
+    border-top-right-radius: 8px;
+}
+
+table.f1stats thead th .sort-btn {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-transform: uppercase;
+    transition: transform 0.05s ease;
+}
+
+table.f1stats thead th .sort-btn:active {
+    transform: translateY(1px);
+}
+
+table.f1stats thead th .sort-btn::after {
+    content: "↕" / "";
+    margin-left: 0.4em;
+    opacity: 0.45;
+}
+
+table.f1stats thead th[aria-sort="ascending"],
+table.f1stats thead th[aria-sort="descending"] {
+    background-color: var(--carbon-raised);
+    box-shadow: inset 0 -3px 0 var(--red);
+}
+
+table.f1stats thead th[aria-sort="ascending"] .sort-btn::after {
+    content: "▲" / "";
+    opacity: 1;
+}
+
+table.f1stats thead th[aria-sort="descending"] .sort-btn::after {
+    content: "▼" / "";
+    opacity: 1;
+}
+
+table.f1stats thead th .sort-btn:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--surface);
+    outline-offset: -3px;
+}
+
+@supports (content: "x" / "") {
+  table.f1stats thead th .sort-btn::after {
+      content: "↕" / "";
+  }
+
+  table.f1stats thead th[aria-sort="ascending"]  .sort-btn::after {
+      content: "▲" / ""; opacity: 1;
+  }
+
+  table.f1stats thead th[aria-sort="descending"] .sort-btn::after {
+      content: "▼" / ""; opacity: 1;
+  }
+}
+
+table.f1stats tbody tr {
+    animation: row-in 0.25s ease both;
+}
+
+table.f1stats tbody tr:nth-child(even) {
+    background-color: var(--row-alt);
+}
+
+table.f1stats tbody tr:hover {
+    background-color: var(--row-hover);
+}
+
+table.f1stats tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+
+table.f1stats tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+table.f1stats tbody td {
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    padding: var(--sp-2);
+    text-align: center;
+}
+
+
+table.f1stats tbody td:first-child {
+    color: var(--muted);
+    font-weight: bold;
+}
+
+table.f1stats tbody td:nth-child(2) {
+    color: var(--red-text);
+    font-weight: bold;
+}
+
+table.f1stats tbody td.empty {
+    color: var(--muted);
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+
+@keyframes row-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+}
+
+
+/* LEGEND */
+
+.legend {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--red);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    color: var(--text-soft);
+    font-size: 0.85em;
+    line-height: 1.6;
+    padding: var(--sp-2);
+}
+
+.legend p {
+    margin: 0;
+}
+
+.legend p + p {
+    margin-top: var(--sp-1);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    body {
+        padding: var(--sp-2);
+    }
+
+    header {
+        padding: var(--sp-2);
+    }
+
+    header h1 {
+        font-size: 1.6em;
+    }
+
+    .controls, .status, .noscript-note, .table-scroll, .legend {
+        width: 100%;
+    }
+
+    #season {
+        width: 100%;
+    }
+
+    table.f1stats {
+        font-size: 13px;
+    }
+
+    table.f1stats thead th {
+        padding: var(--sp-1);
+    }
+
+    .sort-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    table.f1stats tbody td {
+        padding: var(--sp-1) 6px;
+    }
+
+    .table-scroll {
+        overflow: auto;
+        max-height: 70vh;
+    }
+}
