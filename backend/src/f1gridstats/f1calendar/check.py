@@ -1,4 +1,5 @@
-"""Check whether an F1 race took place last weekend.
+"""
+Check whether an F1 race took place last weekend.
 
 Console script: f1calendar-check. Inside GitHub Actions it writes
 should_run=true|false to $GITHUB_OUTPUT; elsewhere it just prints.
